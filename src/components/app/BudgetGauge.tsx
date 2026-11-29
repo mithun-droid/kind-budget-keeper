@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { remainingBudget } from "@/lib/family";
 
 interface Props {
   spent: number;
@@ -10,7 +11,7 @@ const fmt = (n: number) =>
 
 export function BudgetGauge({ spent, budget }: Props) {
   const safeBudget = Math.max(budget, 1);
-  const remaining = Math.max(budget - spent, 0);
+  const remaining = remainingBudget(budget, spent);
   const pct = Math.min(spent / safeBudget, 1);
 
   const size = 260;
@@ -52,7 +53,7 @@ export function BudgetGauge({ spent, budget }: Props) {
       <div className="absolute inset-0 grid place-items-center text-center">
         <div>
           <div className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Remaining</div>
-          <div className="numeric mt-2 text-5xl font-semibold text-foreground">{fmt(remaining)}</div>
+          <div className={`numeric mt-2 text-5xl font-semibold ${remaining < 0 ? "text-danger" : "text-foreground"}`}>{fmt(remaining)}</div>
           <div className="numeric mt-1 text-xs text-muted-foreground">of {fmt(budget)} this month</div>
           <div
             className="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium"

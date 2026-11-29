@@ -28,6 +28,8 @@ export function whatsappInviteUrl(opts: { familyName: string; code: string; budg
 export const fmtINR = (n: number) =>
   new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(n);
 
+export const remainingBudget = (budget: number, spent: number) => budget - spent;
+
 export function ringStatus(spent: number, budget: number) {
   if (budget <= 0) return { label: "On track", tone: "calm" as const };
   const pct = spent / budget;

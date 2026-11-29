@@ -8,7 +8,7 @@ import { categoryEmoji, categoryLabel, type Category } from "@/components/app/ca
 import { AddMemberModal } from "@/components/family/AddMemberModal";
 import { InviteButton } from "@/components/family/InviteButton";
 import { AddTransactionSheet } from "@/components/app/AddTransactionSheet";
-import { fmtINR, ringStatus } from "@/lib/family";
+import { fmtINR, remainingBudget, ringStatus } from "@/lib/family";
 
 export const Route = createFileRoute("/family/$id")({
   head: () => ({
@@ -77,7 +77,7 @@ function FamilyDashboard() {
   if (!family) return <main className="min-h-screen grid place-items-center text-sm">Family not found · <Link to="/" className="underline ml-1">home</Link></main>;
 
   const status = ringStatus(spent, family.monthly_budget);
-  const remaining = Math.max(family.monthly_budget - spent, 0);
+  const remaining = remainingBudget(family.monthly_budget, spent);
 
   return (
     <main className="min-h-screen bg-background pb-32">
@@ -96,7 +96,7 @@ function FamilyDashboard() {
       <section className="px-6 flex flex-col items-center">
         <BudgetGauge spent={spent} budget={family.monthly_budget} />
         <div className="mt-3 text-sm numeric">
-          Remaining <span className="font-semibold">{fmtINR(remaining)}</span> of {fmtINR(family.monthly_budget)}
+          Remaining <span className={`font-semibold ${remaining < 0 ? "text-danger" : ""}`}>{fmtINR(remaining)}</span> of {fmtINR(family.monthly_budget)}
         </div>
         <span
           className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium"
