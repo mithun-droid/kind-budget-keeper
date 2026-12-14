@@ -9,7 +9,7 @@ import { CreateFamilyModal } from "@/components/family/CreateFamilyModal";
 import { InviteButton } from "@/components/family/InviteButton";
 import { categoryEmoji, categoryLabel, type Category } from "@/components/app/categories";
 import { supabase } from "@/integrations/supabase/client";
-import { fmtINR, ringStatus } from "@/lib/family";
+import { fmtINR, isValidBudget, MAX_BUDGET, ringStatus } from "@/lib/family";
 import { isGuest, setGuest, useSession } from "@/hooks/use-session";
 import { RecurringManager } from "@/components/app/RecurringManager";
 import {
@@ -580,11 +580,14 @@ function Dashboard() {
                 autoFocus
                 type="number"
                 inputMode="decimal"
+                min={0}
+                max={MAX_BUDGET}
                 value={budgetInput}
                 onChange={(e) => setBudgetInput(e.target.value)}
                 className="numeric flex-1 bg-transparent text-4xl font-semibold focus:outline-none"
               />
             </div>
+            <div className="mt-1 text-[11px] text-muted-foreground">₹0 to ₹10,00,000</div>
             {budgetSaveErr && (
               <div role="alert" className="mt-3 text-sm text-danger">{budgetSaveErr}</div>
             )}
@@ -594,16 +597,19 @@ function Dashboard() {
                 disabled={budgetSaving}
                 onClick={async () => {
                   const v = parseFloat(budgetInput);
-                  if (v > 0 && !budgetSaving) {
-                    setBudgetSaving(true);
-                    setBudgetSaveErr(null);
-                    try {
-                      const saved = await saveBudget(v);
-                      if (saved) setEditingBudget(false);
-                      else setBudgetSaveErr("Couldn't save your budget. Check your connection and try again.");
-                    } finally {
-                      setBudgetSaving(false);
-                    }
+                  if (budgetSaving) return;
+                  if (!isValidBudget(v)) {
+                    setBudgetSaveErr("Enter an amount from ₹0 to ₹10,00,000.");
+                    return;
+                  }
+                  setBudgetSaving(true);
+                  setBudgetSaveErr(null);
+                  try {
+                    const saved = await saveBudget(v);
+                    if (saved) setEditingBudget(false);
+                    else setBudgetSaveErr("Couldn't save your budget. Check your connection and try again.");
+                  } finally {
+                    setBudgetSaving(false);
                   }
                 }}
                 className="flex-1 py-3 rounded-xl bg-foreground text-background font-medium text-sm disabled:opacity-60"

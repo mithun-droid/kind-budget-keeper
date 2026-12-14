@@ -8,7 +8,7 @@ import { categoryEmoji, categoryLabel, type Category } from "@/components/app/ca
 import { AddMemberModal } from "@/components/family/AddMemberModal";
 import { InviteButton } from "@/components/family/InviteButton";
 import { AddTransactionSheet } from "@/components/app/AddTransactionSheet";
-import { fmtINR, remainingBudget, ringStatus } from "@/lib/family";
+import { fmtINR, isValidBudget, MAX_BUDGET, remainingBudget, ringStatus } from "@/lib/family";
 
 export const Route = createFileRoute("/family/$id")({
   head: () => ({
@@ -272,7 +272,8 @@ function EditFamilyModal({ family, onClose, onSaved, onDeleted }: {
         <label className="block mt-4 text-xs uppercase tracking-wider text-muted-foreground">Name</label>
         <input value={name} onChange={(e) => setName(e.target.value.slice(0, 50))} className="mt-1 w-full bg-transparent border rounded-xl px-3 py-2.5 text-sm focus:outline-none" />
         <label className="block mt-4 text-xs uppercase tracking-wider text-muted-foreground">Monthly budget (₹)</label>
-        <input type="number" value={budget} onChange={(e) => setBudget(e.target.value)} className="numeric mt-1 w-full bg-transparent border rounded-xl px-3 py-2.5 text-sm focus:outline-none" />
+        <input type="number" min={0} max={MAX_BUDGET} value={budget} onChange={(e) => setBudget(e.target.value)} className="numeric mt-1 w-full bg-transparent border rounded-xl px-3 py-2.5 text-sm focus:outline-none" />
+        <div className="mt-1 text-[11px] text-muted-foreground">₹0 to ₹10,00,000</div>
         {saveError && <div role="alert" className="mt-3 text-sm text-danger">{saveError}</div>}
         <div className="mt-6 flex gap-2">
           <button onClick={onDeleted} className="px-3 py-3 rounded-xl border text-sm font-medium text-[var(--color-danger)]">Delete</button>
@@ -284,6 +285,10 @@ function EditFamilyModal({ family, onClose, onSaved, onDeleted }: {
               setSaveError(null);
               try {
                 const b = parseFloat(budget);
+                if (!name.trim() || !isValidBudget(b)) {
+                  setSaveError("Enter a family name and a budget from ₹0 to ₹10,00,000.");
+                  return;
+                }
                 const { data, error } = await supabase.from("families").update({ name: name.trim(), monthly_budget: b }).eq("id", family.id).select("*").single();
                 if (error || !data) {
                   setSaveError("Couldn't save these changes. Your details are still here; please try again.");

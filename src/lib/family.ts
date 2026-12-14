@@ -28,10 +28,19 @@ export function whatsappInviteUrl(opts: { familyName: string; code: string; budg
 export const fmtINR = (n: number) =>
   new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(n);
 
+export const MAX_BUDGET = 1_000_000;
+
+export const isValidBudget = (budget: number) =>
+  Number.isFinite(budget) && budget >= 0 && budget <= MAX_BUDGET;
+
 export const remainingBudget = (budget: number, spent: number) => budget - spent;
 
 export function ringStatus(spent: number, budget: number) {
-  if (budget <= 0) return { label: "On track", tone: "calm" as const };
+  if (budget <= 0) {
+    return spent > 0
+      ? { label: "Alert", tone: "danger" as const }
+      : { label: "On track", tone: "calm" as const };
+  }
   const pct = spent / budget;
   if (pct < 0.7) return { label: "On track", tone: "calm" as const };
   if (pct < 0.95) return { label: "Caution", tone: "warn" as const };

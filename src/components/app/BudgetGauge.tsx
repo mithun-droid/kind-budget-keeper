@@ -12,7 +12,9 @@ const fmt = (n: number) =>
 export function BudgetGauge({ spent, budget }: Props) {
   const safeBudget = Math.max(budget, 1);
   const remaining = remainingBudget(budget, spent);
-  const pct = Math.min(spent / safeBudget, 1);
+  const pct = budget <= 0
+    ? (spent > 0 ? 1 : 0)
+    : Math.min(Math.max(spent / safeBudget, 0), 1);
 
   const size = 260;
   const stroke = 18;

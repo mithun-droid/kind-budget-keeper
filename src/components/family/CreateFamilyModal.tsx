@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { fmtINR } from "@/lib/family";
+import { fmtINR, isValidBudget, MAX_BUDGET } from "@/lib/family";
 
 const DEFAULT_ALLOC = { fixed_bills: 30, daily_living: 40, shopping: 20, unplanned: 10 };
 const LABELS: Record<keyof typeof DEFAULT_ALLOC, string> = {
@@ -30,8 +30,8 @@ export function CreateFamilyModal({
   const [err, setErr] = useState<string | null>(null);
 
   const total = useMemo(() => alloc.fixed_bills + alloc.daily_living + alloc.shopping + alloc.unplanned, [alloc]);
-  const budget = parseFloat(budgetStr || "0");
-  const valid = name.trim().length > 0 && name.length <= 50 && budget >= 1000 && budget <= 10000000 && total === 100;
+  const budget = parseFloat(budgetStr);
+  const valid = name.trim().length > 0 && name.length <= 50 && isValidBudget(budget) && total === 100;
 
   if (!open) return null;
 
@@ -60,12 +60,14 @@ export function CreateFamilyModal({
           <input
             inputMode="decimal"
             type="number"
+            min={0}
+            max={MAX_BUDGET}
             value={budgetStr}
             onChange={(e) => setBudgetStr(e.target.value)}
             className="numeric flex-1 bg-transparent focus:outline-none text-lg font-semibold"
           />
         </div>
-        <div className="text-[10px] text-muted-foreground mt-1">Between ₹1,000 and ₹1,00,00,000</div>
+        <div className="text-[10px] text-muted-foreground mt-1">₹0 to ₹10,00,000</div>
 
         <div className="mt-5">
           <div className="flex items-baseline justify-between">

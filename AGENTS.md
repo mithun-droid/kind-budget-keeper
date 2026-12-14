@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep home-screen installation manifest-only; add offline caching only when explicitly requested, because offline support requires separate service-worker safeguards.
+- Keep budget amount validation in the shared family utility so personal and household budget forms use the same bounds.
