@@ -27,6 +27,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           alloc_daily_living?: number
           alloc_fixed_bills?: number
@@ -61,6 +62,7 @@ export type Database = {
           family_id: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -97,6 +99,7 @@ export type Database = {
           phone: string | null
           role: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -136,6 +139,7 @@ export type Database = {
           monthly_budget: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id: string
@@ -166,6 +170,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           category: Database["public"]["Enums"]["expense_category"]
@@ -211,6 +216,7 @@ export type Database = {
           spent_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           category: Database["public"]["Enums"]["expense_category"]
