@@ -29,8 +29,8 @@ export function BudgetGauge({ spent, budget }: Props) {
   }, [pct]);
 
   return (
-    <div className="relative grid place-items-center">
-      <svg width={size} height={size} className="-rotate-90">
+    <div className="relative grid place-items-center rounded-full" role="img" aria-label={`Remaining budget ${fmt(remaining)} of ${fmt(budget)}. ${label}.`}>
+      <svg width={size} height={size} className="-rotate-90 drop-shadow-sm" aria-hidden="true">
         <circle
           cx={size / 2}
           cy={size / 2}

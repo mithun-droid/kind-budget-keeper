@@ -13,10 +13,11 @@ export function BudgetPrediction({ transactions, budget }: { transactions: PredT
   const barColor = forecast.onTrack ? "var(--calm, oklch(0.72 0.14 155))" : "var(--danger, oklch(0.62 0.2 25))";
 
   return (
-    <section className="px-6 mt-6 space-y-4">
+    <section className="page-width px-6 mt-6">
+      <div className={`grid gap-4 ${warnings.length > 0 ? "lg:grid-cols-[minmax(0,1.25fr)_minmax(20rem,0.75fr)]" : ""}`}>
       <div className="card-soft p-6">
         <header className="flex items-baseline justify-between mb-3">
-          <h2 className="text-lg font-semibold tracking-tight">🔮 Forecast</h2>
+          <h2 className="text-lg font-semibold tracking-tight">Monthly forecast</h2>
           <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
             Day {forecast.daysElapsed} / {forecast.daysInMonth}
           </span>
@@ -35,16 +36,16 @@ export function BudgetPrediction({ transactions, budget }: { transactions: PredT
 
         <div className="mt-3 grid grid-cols-3 gap-3 text-center">
           <div>
-            <div className="text-[10px] uppercase tracking-wider text-muted-foreground">⚡ Daily pace</div>
+            <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Daily pace</div>
             <div className="numeric mt-1 text-sm font-semibold">{fmt(forecast.dailyRate)}</div>
           </div>
           <div>
-            <div className="text-[10px] uppercase tracking-wider text-muted-foreground">🎯 Projected</div>
+            <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Projected</div>
             <div className="numeric mt-1 text-sm font-semibold">{fmt(forecast.projected)}</div>
           </div>
           <div>
             <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
-              {forecast.onTrack ? "🌿 Saving" : "🔥 Over"}
+              {forecast.onTrack ? "Saving" : "Over budget"}
             </div>
             <div
               className="numeric mt-1 text-sm font-semibold"
@@ -56,8 +57,8 @@ export function BudgetPrediction({ transactions, budget }: { transactions: PredT
         </div>
 
         {forecast.exceedDate && !forecast.onTrack && (
-          <div className="mt-4 p-3 rounded-xl bg-[oklch(0.97_0.03_25)] text-[oklch(0.45_0.15_25)] text-xs">
-            ⚠️ Budget runs out around{" "}
+          <div className="mt-4 rounded-xl border border-danger/20 bg-danger/10 p-3 text-xs text-danger">
+            Budget runs out around{" "}
             <strong>
               {forecast.exceedDate.toLocaleDateString(undefined, { month: "short", day: "numeric" })}
             </strong>
@@ -69,7 +70,7 @@ export function BudgetPrediction({ transactions, budget }: { transactions: PredT
       {warnings.length > 0 && (
         <div className="card-soft p-6">
           <header className="mb-4">
-            <h2 className="text-lg font-semibold tracking-tight">👀 Category watch</h2>
+            <h2 className="text-lg font-semibold tracking-tight">Category watch</h2>
             <p className="text-xs text-muted-foreground mt-1">Trending above your usual pace.</p>
           </header>
           <ul className="space-y-3">
@@ -81,7 +82,7 @@ export function BudgetPrediction({ transactions, budget }: { transactions: PredT
                 <div className="flex-1 min-w-0">
                   <div className="flex items-baseline justify-between gap-2">
                     <span className="font-semibold text-sm">{categoryLabel(w.category)}</span>
-                    <span className="numeric text-xs font-semibold text-[oklch(0.55_0.18_25)]">
+                    <span className="numeric text-xs font-semibold text-danger">
                       ▲ {w.deltaPct.toFixed(0)}%
                     </span>
                   </div>
@@ -95,6 +96,7 @@ export function BudgetPrediction({ transactions, budget }: { transactions: PredT
           </ul>
         </div>
       )}
+      </div>
     </section>
   );
 }

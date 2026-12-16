@@ -46,7 +46,7 @@
 }
 
 :root {
-  --radius: 1.25rem;
+  --radius: 1.35rem;
 
   /* Soothing cream canvas */
   --background: oklch(0.984 0.005 90);
@@ -95,6 +95,18 @@
   * { border-color: var(--color-border); }
   html, body { background-color: var(--color-background); color: var(--color-foreground); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
   body { font-feature-settings: "ss01", "cv11"; }
+  :where(button, a, input, select):focus-visible {
+    outline: 2px solid color-mix(in oklab, var(--color-ring) 78%, transparent);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
 
 @utility card-soft {
@@ -102,6 +114,29 @@
   border-radius: calc(var(--radius) + 4px);
   box-shadow: var(--shadow-card);
   border: 1px solid oklch(0.94 0.006 90);
+}
+
+@utility page-width {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+}
+
+@utility dashboard-overview {
+  background:
+    radial-gradient(circle at 82% 12%, color-mix(in oklab, var(--color-forest) 9%, transparent), transparent 28rem),
+    var(--color-surface-elevated);
+}
+
+@utility interactive-surface {
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
+  }
+  &:active {
+    transform: scale(0.99);
+  }
 }
 
 @utility numeric {
