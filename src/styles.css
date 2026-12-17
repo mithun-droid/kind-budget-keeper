@@ -87,14 +87,16 @@
   --forest-deep: oklch(0.30 0.08 155);
   --whatsapp: #25D366;
 
-  --shadow-soft: 0 1px 2px oklch(0.22 0.012 260 / 0.04), 0 8px 24px -8px oklch(0.22 0.012 260 / 0.08);
-  --shadow-card: 0 1px 0 oklch(1 0 0 / 0.6) inset, 0 1px 2px oklch(0.22 0.012 260 / 0.04), 0 12px 32px -16px oklch(0.22 0.012 260 / 0.10);
+  --shadow-soft: 0 2px 8px -3px oklch(0.22 0.012 260 / 0.08), 0 18px 38px -22px oklch(0.22 0.012 260 / 0.14);
+  --shadow-card: 0 0 0 1px oklch(1 0 0 / 0.72) inset, 0 2px 5px oklch(0.22 0.012 260 / 0.035), 0 16px 36px -24px oklch(0.22 0.012 260 / 0.16);
 }
 
 @layer base {
   * { border-color: var(--color-border); }
   html, body { background-color: var(--color-background); color: var(--color-foreground); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
   body { font-feature-settings: "ss01", "cv11"; }
+  button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+  button:disabled { cursor: not-allowed; }
   :where(button, a, input, select):focus-visible {
     outline: 2px solid color-mix(in oklab, var(--color-ring) 78%, transparent);
     outline-offset: 3px;
@@ -113,13 +115,51 @@
   background-color: var(--color-surface-elevated);
   border-radius: calc(var(--radius) + 4px);
   box-shadow: var(--shadow-card);
-  border: 1px solid oklch(0.94 0.006 90);
+  border: 1px solid color-mix(in oklab, var(--color-border) 82%, transparent);
+  transition: box-shadow 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
 
 @utility page-width {
   width: 100%;
-  max-width: 76rem;
+  max-width: 78rem;
   margin-inline: auto;
+}
+
+@utility field-control {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: 0.9rem;
+  background-color: var(--color-surface-elevated);
+  padding: 0.75rem 0.9rem;
+  color: var(--color-foreground);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+  &:focus-visible {
+    border-color: var(--color-ring);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-ring) 14%, transparent);
+  }
+}
+
+@utility button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.95rem;
+  background-color: var(--color-forest-deep);
+  color: var(--color-background);
+  font-weight: 600;
+  transition: transform 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+  &:hover { box-shadow: var(--shadow-soft); }
+  &:active { transform: scale(0.985); }
+  &:disabled { opacity: 0.55; }
+}
+
+@utility eyebrow {
+  color: var(--color-muted-foreground);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
 @utility dashboard-overview {

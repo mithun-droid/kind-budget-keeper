@@ -16,7 +16,7 @@ export function BudgetGauge({ spent, budget }: Props) {
     ? (spent > 0 ? 1 : 0)
     : Math.min(Math.max(spent / safeBudget, 0), 1);
 
-  const size = 260;
+  const size = 288;
   const stroke = 18;
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
@@ -54,8 +54,8 @@ export function BudgetGauge({ spent, budget }: Props) {
       </svg>
       <div className="absolute inset-0 grid place-items-center text-center">
         <div>
-          <div className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Remaining</div>
-          <div className={`numeric mt-2 text-5xl font-semibold ${remaining < 0 ? "text-danger" : "text-foreground"}`}>{fmt(remaining)}</div>
+          <div className="eyebrow">Remaining</div>
+          <div className={`numeric mt-2 text-4xl font-semibold tracking-tight sm:text-5xl ${remaining < 0 ? "text-danger" : "text-foreground"}`}>{fmt(remaining)}</div>
           <div className="numeric mt-1 text-xs text-muted-foreground">of {fmt(budget)} this month</div>
           <div
             className="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium"

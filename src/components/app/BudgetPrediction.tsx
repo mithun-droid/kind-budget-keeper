@@ -15,15 +15,18 @@ export function BudgetPrediction({ transactions, budget }: { transactions: PredT
   return (
     <section className="page-width px-6 mt-6">
       <div className={`grid gap-4 ${warnings.length > 0 ? "lg:grid-cols-[minmax(0,1.25fr)_minmax(20rem,0.75fr)]" : ""}`}>
-      <div className="card-soft p-6">
-        <header className="flex items-baseline justify-between mb-3">
-          <h2 className="text-lg font-semibold tracking-tight">Monthly forecast</h2>
-          <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
+      <div className="card-soft p-5 sm:p-6">
+        <header className="mb-3 flex items-start justify-between gap-3">
+          <div>
+            <div className="eyebrow">Projection</div>
+            <h2 className="mt-1 text-lg font-semibold tracking-tight">Monthly forecast</h2>
+          </div>
+          <span className="shrink-0 rounded-full bg-muted px-2.5 py-1 text-[10px] font-medium text-muted-foreground">
             Day {forecast.daysElapsed} / {forecast.daysInMonth}
           </span>
         </header>
 
-        <p className={`text-sm leading-relaxed ${forecast.onTrack ? "text-foreground" : "text-[oklch(0.55_0.18_25)]"}`}>
+        <p className={`text-sm leading-relaxed ${forecast.onTrack ? "text-foreground" : "text-danger"}`}>
           {forecast.message}
         </p>
 
@@ -34,21 +37,21 @@ export function BudgetPrediction({ transactions, budget }: { transactions: PredT
           />
         </div>
 
-        <div className="mt-3 grid grid-cols-3 gap-3 text-center">
-          <div>
+        <div className="mt-4 grid grid-cols-3 gap-2 rounded-2xl bg-muted/40 p-3 text-center sm:gap-3 sm:p-4">
+          <div className="min-w-0">
             <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Daily pace</div>
-            <div className="numeric mt-1 text-sm font-semibold">{fmt(forecast.dailyRate)}</div>
+            <div className="numeric mt-1 truncate text-sm font-semibold">{fmt(forecast.dailyRate)}</div>
           </div>
-          <div>
+          <div className="min-w-0 border-x border-border px-1">
             <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Projected</div>
-            <div className="numeric mt-1 text-sm font-semibold">{fmt(forecast.projected)}</div>
+            <div className="numeric mt-1 truncate text-sm font-semibold">{fmt(forecast.projected)}</div>
           </div>
-          <div>
+          <div className="min-w-0">
             <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
               {forecast.onTrack ? "Saving" : "Over budget"}
             </div>
             <div
-              className="numeric mt-1 text-sm font-semibold"
+              className="numeric mt-1 truncate text-sm font-semibold"
               style={{ color: forecast.onTrack ? "var(--calm)" : "var(--danger)" }}
             >
               {fmt(Math.abs(forecast.overBudget))}
@@ -68,15 +71,16 @@ export function BudgetPrediction({ transactions, budget }: { transactions: PredT
       </div>
 
       {warnings.length > 0 && (
-        <div className="card-soft p-6">
+        <div className="card-soft p-5 sm:p-6">
           <header className="mb-4">
-            <h2 className="text-lg font-semibold tracking-tight">Category watch</h2>
-            <p className="text-xs text-muted-foreground mt-1">Trending above your usual pace.</p>
+            <div className="eyebrow">Spending signals</div>
+            <h2 className="mt-1 text-lg font-semibold tracking-tight">Category watch</h2>
+            <p className="mt-1 text-xs text-muted-foreground">Trending above your usual pace.</p>
           </header>
           <ul className="space-y-3">
             {warnings.map((w) => (
-              <li key={w.category} className="flex items-start gap-3">
-                <div className="size-10 rounded-xl bg-muted grid place-items-center text-lg shrink-0">
+              <li key={w.category} className="flex items-start gap-3 rounded-2xl bg-muted/40 p-3">
+                <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-surface-elevated text-lg">
                   {categoryEmoji(w.category)}
                 </div>
                 <div className="flex-1 min-w-0">
