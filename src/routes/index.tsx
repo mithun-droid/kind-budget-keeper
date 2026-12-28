@@ -1,5 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
+import type { ReactNode } from "react";
+import { BarChart3, CalendarDays, ChevronRight, House, Plus, ReceiptText, Settings2, UsersRound, Wallet } from "lucide-react";
 import { BudgetGauge } from "@/components/app/BudgetGauge";
 import { AddTransactionSheet } from "@/components/app/AddTransactionSheet";
 import { LeaksSection, type Leak } from "@/components/app/LeaksSection";
@@ -332,9 +334,9 @@ function Dashboard() {
   return (
     <main className="min-h-screen bg-background pb-32">
       {/* Top nav */}
-      <div className="px-6 pt-6 flex items-center justify-between">
+      <div className="page-width px-6 pt-5 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="size-8 rounded-xl grid place-items-center text-white font-bold text-sm" style={{ background: "var(--color-forest-deep)" }}>S</div>
+          <div className="size-9 rounded-xl grid place-items-center text-sm font-bold shadow-sm" style={{ background: "var(--color-forest-deep)", color: "var(--color-primary-foreground)" }}>S</div>
           <div className="font-semibold tracking-tight">SpendWise</div>
         </div>
         <div className="flex items-center gap-2">
@@ -351,12 +353,13 @@ function Dashboard() {
             </>
           ) : (
             <>
-              <span className="text-xs px-2.5 py-1 rounded-full font-medium" style={{ background: "var(--color-muted)", color: "var(--color-muted-foreground)" }}>👤 Guest</span>
+              <span className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-full font-medium" style={{ background: "var(--color-muted)", color: "var(--color-muted-foreground)" }}>
+                <span className="size-1.5 rounded-full" style={{ background: "var(--color-calm)" }} /> Guest
+              </span>
               <button
                 type="button"
                 onClick={signOut}
-                className="px-3 py-1.5 rounded-full text-xs font-semibold text-white transition-opacity hover:opacity-90"
-                style={{ background: "var(--color-forest-deep)" }}
+                className="button-primary px-3 py-1.5 rounded-full text-xs"
               >
                 Sign in
               </button>
@@ -366,37 +369,49 @@ function Dashboard() {
 
       </div>
 
-      <header className="px-6 pt-6 pb-2 flex items-start justify-between gap-3">
+      <header className="page-width px-6 pt-7 pb-1 flex items-end justify-between gap-3">
         <div className="min-w-0">
-          <div className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
+          <div className="eyebrow flex items-center gap-2">
+            <CalendarDays size={14} strokeWidth={1.8} />
             {new Date().toLocaleDateString(undefined, { month: "long", year: "numeric" })}
           </div>
-          <h1 className="text-2xl font-semibold tracking-tight truncate">
-            {families.length === 0 ? "💰 Your Personal Budget" : "📅 Your month"}
+          <h1 className="mt-1 text-xl sm:text-2xl font-semibold tracking-tight">
+            {families.length === 0 ? "Your personal budget" : "Your month"}
           </h1>
         </div>
         <Link
           to="/report"
-          className="shrink-0 mt-1 px-3 py-1.5 rounded-full border text-xs font-medium text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors flex items-center gap-1.5"
+          className="shrink-0 inline-flex items-center gap-2 rounded-full border bg-surface-elevated px-3 py-2 text-xs font-semibold text-foreground transition-colors hover:border-foreground/30"
         >
-          <span>📊</span> Report
+          <BarChart3 size={15} strokeWidth={1.8} /> Report
         </Link>
       </header>
 
-      <section className="px-6 pt-6 pb-8 flex flex-col items-center">
-        <BudgetGauge spent={spent} budget={budget} />
-
-        <div className="mt-6 grid grid-cols-2 gap-3 w-full max-w-xs">
-          <div className="card-soft px-4 py-3 text-center">
-            <div className="text-[10px] uppercase tracking-wider text-muted-foreground">💸 Spent</div>
-            <div className="numeric mt-1 text-lg font-semibold">{fmt(spent)}</div>
+      <section className="page-width px-6 pt-5">
+        <div className="card-soft dashboard-overview p-4 sm:p-6">
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(14rem,0.85fr)] lg:items-center">
+            <div className="flex justify-center">
+              <BudgetGauge spent={spent} budget={budget} />
+            </div>
+            <div className="grid grid-cols-2 gap-3 lg:grid-cols-1">
+              <div className="rounded-2xl border border-border/70 bg-surface-elevated/80 px-4 py-3.5">
+                <div className="eyebrow flex items-center gap-1.5"><ReceiptText size={13} strokeWidth={1.8} /> Spent</div>
+                <div className="numeric mt-1.5 text-lg font-semibold">{fmt(spent)}</div>
+              </div>
+              <button
+                onClick={() => { setBudgetInput(String(budget)); setEditingBudget(true); }}
+                className="interactive-surface rounded-2xl border border-border/70 bg-surface-elevated/80 px-4 py-3.5 text-left"
+              >
+                <div className="eyebrow flex items-center gap-1.5"><Wallet size={13} strokeWidth={1.8} /> Monthly budget</div>
+                <div className="numeric mt-1.5 text-lg font-semibold">{fmt(budget)}</div>
+              </button>
+            </div>
           </div>
           <button
-            onClick={() => { setBudgetInput(String(budget)); setEditingBudget(true); }}
-            className="card-soft px-4 py-3 text-center transition-transform active:scale-95"
+            onClick={() => setOpen(true)}
+            className="button-primary mt-4 w-full py-3.5 text-sm"
           >
-            <div className="text-[10px] uppercase tracking-wider text-muted-foreground">🎯 Budget</div>
-            <div className="numeric mt-1 text-lg font-semibold">{fmt(budget)}</div>
+            <Plus size={18} strokeWidth={2.2} /> Add expense
           </button>
         </div>
       </section>
@@ -404,28 +419,31 @@ function Dashboard() {
       <BudgetPrediction transactions={allTx} budget={budget} />
 
       {upcoming && (
-        <div className="px-6 mt-2">
-          <div className="text-xs text-muted-foreground">
-            🔁 <b className="text-foreground font-medium">{upcoming.label}</b> ({fmt(upcoming.amount)}) {upcoming.when}
+        <div className="page-width px-6 mt-3">
+          <div className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-surface-elevated px-3 py-2 text-xs text-muted-foreground">
+            <span aria-hidden="true">↻</span><b className="text-foreground font-medium">{upcoming.label}</b> · {fmt(upcoming.amount)} · {upcoming.when}
           </div>
         </div>
       )}
 
-      <div className="px-6">
+      <div className="page-width px-6 mt-6">
         <LeaksSection leaks={leaks} />
       </div>
 
       <SpendingPie transactions={transactions} />
 
 
-      <section className="px-6 mt-6">
+      <section id="recent-anchor" className="page-width px-6 mt-6 scroll-mt-6">
         <div className="card-soft p-6">
           <header className="flex items-baseline justify-between mb-4">
-            <h2 className="text-lg font-semibold tracking-tight">🧾 Recent</h2>
+            <h2 className="text-lg font-semibold tracking-tight">Recent expenses</h2>
             <span className="text-xs text-muted-foreground">{transactions.length} this month</span>
           </header>
           {transactions.length === 0 ? (
-            <p className="py-8 text-center text-sm text-muted-foreground">✨ Nothing logged yet. Tap ＋ to start.</p>
+            <div className="py-8 text-center">
+              <div className="mx-auto grid size-11 place-items-center rounded-2xl bg-muted text-muted-foreground"><ReceiptText size={19} strokeWidth={1.7} /></div>
+              <p className="mt-3 text-sm text-muted-foreground">No expenses logged yet. Add your first expense to get started.</p>
+            </div>
           ) : (
             <ul className="divide-y divide-border">
               {transactions.slice(0, 8).map((t) => (
@@ -444,7 +462,7 @@ function Dashboard() {
                   <button
                     onClick={() => deleteTransaction(t.id)}
                     aria-label="Delete expense"
-                    className="ml-1 size-8 grid place-items-center rounded-full text-muted-foreground hover:text-[oklch(0.55_0.18_25)] hover:bg-muted transition-colors active:scale-90"
+                    className="ml-1 size-8 grid place-items-center rounded-full text-muted-foreground hover:text-danger hover:bg-muted transition-colors active:scale-90"
                   >
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
                   </button>
@@ -457,28 +475,34 @@ function Dashboard() {
       </section>
 
       {/* Families section — grid when in families, prominent CTA when none */}
-      <section className="px-6 mt-6">
+      <section className="page-width px-6 mt-6">
         <div className="flex items-baseline justify-between mb-3">
           <h2 className="text-lg font-semibold tracking-tight">
-            {families.length === 0 ? "👨‍👩‍👧 Family budgets" : "👨‍👩‍👧 Your families"}
+            {families.length === 0 ? "Family budgets" : "Your families"}
           </h2>
           {families.length > 0 && (
-            <button onClick={() => setCreateFamOpen(true)} className="text-xs font-medium text-[var(--color-forest-deep)]">+ New</button>
+            <button onClick={() => setCreateFamOpen(true)} className="inline-flex items-center gap-1 text-xs font-semibold text-forest-deep"><Plus size={14} /> New family</button>
           )}
         </div>
 
         {families.length === 0 ? (
           <button
             onClick={() => setCreateFamOpen(true)}
-            className="w-full p-6 rounded-3xl text-white text-left shadow-lg transition active:scale-[0.99]"
-            style={{ background: "linear-gradient(135deg, #7c3aed, #5b21b6)" }}
+            className="interactive-surface w-full rounded-3xl p-6 text-left shadow-soft"
+            style={{ background: "linear-gradient(135deg, var(--color-forest), var(--color-forest-deep))", color: "var(--color-primary-foreground)" }}
           >
-            <div className="text-xs uppercase tracking-widest opacity-80">Share with your household</div>
-            <div className="text-xl font-semibold mt-1">Create Family</div>
-            <div className="text-sm mt-1 opacity-90">One shared budget, everyone equal. Invite in one tap via WhatsApp.</div>
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <div className="eyebrow opacity-80">Share with your household</div>
+                <div className="mt-1 text-xl font-semibold">Create a family budget</div>
+                <div className="mt-1 max-w-md text-sm opacity-90">One shared budget, equal access for everyone, and invitations in a tap.</div>
+              </div>
+              <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-background/15"><UsersRound size={20} /></span>
+            </div>
+            <div className="mt-5 inline-flex items-center gap-2 text-sm font-semibold">Create family <ChevronRight size={16} /></div>
           </button>
         ) : (
-          <div className="grid gap-3">
+          <div className="grid gap-3 lg:grid-cols-2">
             {families.map((f) => {
               const status = ringStatus(f.spent, f.monthly_budget);
               const pct = Math.min(f.spent / Math.max(f.monthly_budget, 1), 1);
@@ -498,8 +522,8 @@ function Dashboard() {
                     >{status.label}</span>
                   </div>
                   <div className="mt-3 flex gap-2">
-                    <button onClick={() => navigate({ to: "/family/$id", params: { id: f.id } })} className="flex-1 py-2 rounded-xl border text-xs font-medium">View</button>
-                    <button onClick={() => navigate({ to: "/family/$id", params: { id: f.id } })} className="flex-1 py-2 rounded-xl border text-xs font-medium">Edit</button>
+                    <button onClick={() => navigate({ to: "/family/$id", params: { id: f.id } })} className="interactive-surface flex-1 py-2 rounded-xl border text-xs font-medium">View</button>
+                    <button onClick={() => navigate({ to: "/family/$id", params: { id: f.id } })} className="interactive-surface flex-1 py-2 rounded-xl border text-xs font-medium">Edit</button>
                     <InviteButton
                       familyId={f.id} familyName={f.name} budget={f.monthly_budget} onToast={showToast}
                       label="Invite"
@@ -516,7 +540,7 @@ function Dashboard() {
       {justCreated && (
         <section className="px-6 mt-4">
           <div className="card-soft p-4 flex items-center gap-3" style={{ borderColor: "var(--color-forest)" }}>
-            <div className="text-2xl">🎉</div>
+            <div className="grid size-10 place-items-center rounded-xl bg-accent text-forest-deep"><UsersRound size={18} /></div>
             <div className="flex-1">
               <div className="font-semibold text-sm">Family created</div>
               <div className="text-xs text-muted-foreground">Invite people so they can join right away.</div>
@@ -526,23 +550,13 @@ function Dashboard() {
         </section>
       )}
 
-      <div className="fixed bottom-20 left-0 right-0 px-6 z-40 flex justify-center pointer-events-none">
-        <button
-          onClick={() => setOpen(true)}
-          className="pointer-events-auto px-7 py-4 rounded-full text-white shadow-[0_18px_40px_-12px_oklch(0.30_0.08_155_/_0.55)] font-medium text-base flex items-center gap-2 transition-transform active:scale-95"
-          style={{ background: "var(--color-forest-deep)" }}
-        >
-          <span className="text-xl leading-none">＋</span> Add expense
-        </button>
-      </div>
-
       {/* Bottom tab bar */}
       <nav className="fixed bottom-0 left-0 right-0 z-30 bg-surface-elevated/95 backdrop-blur border-t border-border">
-        <div className="max-w-md mx-auto grid grid-cols-4 py-2 text-[10px] font-medium">
-          <TabItem icon="🏠" label="Home" active />
-          <TabItem icon="➕" label="Add" onClick={() => setOpen(true)} />
-          <TabItem icon="🧾" label="History" onClick={() => document.getElementById("recent-anchor")?.scrollIntoView({ behavior: "smooth" })} />
-          <TabItem icon="⚙️" label="Settings" onClick={() => setSettingsOpen(true)} />
+        <div className="mx-auto grid max-w-md grid-cols-4 py-2 text-[10px] font-medium">
+          <TabItem icon={<House size={19} strokeWidth={1.8} />} label="Home" active />
+          <TabItem icon={<Plus size={20} strokeWidth={2} />} label="Add" onClick={() => setOpen(true)} />
+          <TabItem icon={<ReceiptText size={19} strokeWidth={1.8} />} label="History" onClick={() => document.getElementById("recent-anchor")?.scrollIntoView({ behavior: "smooth" })} />
+          <TabItem icon={<Settings2 size={19} strokeWidth={1.8} />} label="Settings" onClick={() => setSettingsOpen(true)} />
         </div>
       </nav>
 
@@ -553,7 +567,7 @@ function Dashboard() {
         creatorName="You"
         onCreated={async (fid) => {
           setCreateFamOpen(false);
-          showToast("Family created successfully! 🎉");
+          showToast("Family created successfully");
           if (userId) await loadFamilies(userId);
           const created = (await supabase.from("families").select("*").eq("id", fid).maybeSingle()).data as any;
           if (created) setJustCreated({ id: created.id, name: created.name, monthly_budget: Number(created.monthly_budget), spent: 0, member_count: 1 });
@@ -572,7 +586,7 @@ function Dashboard() {
         <div className="fixed inset-0 z-50 grid place-items-center px-6">
           <div className="absolute inset-0 bg-foreground/40 backdrop-blur-sm" onClick={() => setEditingBudget(false)} />
           <div className="relative w-full max-w-sm card-soft p-6 animate-pop">
-            <h3 className="text-lg font-semibold tracking-tight">🎯 Monthly budget</h3>
+            <h3 className="text-lg font-semibold tracking-tight">Monthly budget</h3>
             <p className="text-xs text-muted-foreground mt-1">A calm ceiling for the whole month.</p>
             <div className="mt-5 flex items-baseline gap-2">
               <span className="text-2xl text-muted-foreground">₹</span>
@@ -626,7 +640,7 @@ function Dashboard() {
           <div className="absolute inset-0 bg-foreground/40 backdrop-blur-sm" onClick={() => setSettingsOpen(false)} />
           <div className="relative w-full sm:max-w-md bg-background rounded-t-[28px] sm:rounded-[28px] shadow-2xl animate-pop p-6">
             <div className="flex items-start justify-between">
-              <h3 className="text-lg font-semibold tracking-tight">⚙️ Settings</h3>
+              <h3 className="text-lg font-semibold tracking-tight">Settings</h3>
               <button onClick={() => setSettingsOpen(false)} className="text-sm text-muted-foreground px-2 py-1">Done</button>
             </div>
             <div className="mt-4 space-y-2">
@@ -634,25 +648,25 @@ function Dashboard() {
                 onClick={() => { setSettingsOpen(false); setBudgetInput(String(budget)); setEditingBudget(true); }}
                 className="w-full card-soft p-4 text-left flex items-center gap-3 transition-transform active:scale-[0.98]"
               >
-                <span className="text-xl">🎯</span>
+                <span className="grid size-10 place-items-center rounded-xl bg-muted text-forest-deep"><Wallet size={18} /></span>
                 <span className="flex-1">
                   <span className="block font-medium text-sm">Monthly budget</span>
                   <span className="block text-[11px] text-muted-foreground numeric">{fmt(budget)}</span>
                 </span>
-                <span className="text-muted-foreground">›</span>
+                <ChevronRight className="text-muted-foreground" size={17} />
               </button>
               <button
                 onClick={() => { setSettingsOpen(false); setRecurringOpen(true); }}
                 className="w-full card-soft p-4 text-left flex items-center gap-3 transition-transform active:scale-[0.98]"
               >
-                <span className="text-xl">🔁</span>
+                <span className="grid size-10 place-items-center rounded-xl bg-muted text-forest-deep"><ReceiptText size={18} /></span>
                 <span className="flex-1">
                   <span className="block font-medium text-sm">Recurring expenses</span>
                   <span className="block text-[11px] text-muted-foreground">
                     {rules.length === 0 ? "None yet" : `${rules.length} template${rules.length === 1 ? "" : "s"} · ${rules.filter((r) => r.is_active).length} active`}
                   </span>
                 </span>
-                <span className="text-muted-foreground">›</span>
+                <ChevronRight className="text-muted-foreground" size={17} />
               </button>
             </div>
           </div>
@@ -711,10 +725,10 @@ function RingMini({ pct, tone }: { pct: number; tone: "calm" | "warn" | "danger"
   );
 }
 
-function TabItem({ icon, label, active, onClick }: { icon: string; label: string; active?: boolean; onClick?: () => void }) {
+function TabItem({ icon, label, active, onClick }: { icon: ReactNode; label: string; active?: boolean; onClick?: () => void }) {
   return (
-    <button onClick={onClick} className={`flex flex-col items-center gap-0.5 py-1 ${active ? "text-[var(--color-forest-deep)]" : "text-muted-foreground"}`}>
-      <span className="text-lg leading-none">{icon}</span>
+    <button onClick={onClick} aria-current={active ? "page" : undefined} className={`group flex flex-col items-center gap-0.5 py-1 ${active ? "text-forest-deep" : "text-muted-foreground"}`}>
+      <span className={`grid size-8 place-items-center rounded-xl transition-colors ${active ? "bg-accent" : "group-hover:bg-muted"}`}>{icon}</span>
       <span>{label}</span>
     </button>
   );
